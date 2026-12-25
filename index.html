@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RiprendiProgetto</title>
+<meta name="description" content="App che aiuta a riprendere un progetto lasciato a metà: sfogo delle idee, prossimo passo scelto dall'app, piano del giorno e sessioni di 15 minuti.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <h1>RiprendiProgetto</h1>
+  <p class="tagline">Riprendi un progetto lasciato a metà, un passo alla volta.</p>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Sezioni">
+  <button data-view="projects" class="active">Progetti</button>
+  <button data-view="plan">Piano del giorno</button>
+  <button data-view="session">Sessione</button>
+  <button data-view="report">Progresso</button>
+</nav>
+
+<main>
+  <section id="view-projects" class="view active">
+    <div class="section-head">
+      <h2>I tuoi progetti</h2>
+      <button class="btn primary" id="btn-new-project">Nuovo progetto</button>
+    </div>
+
+    <form id="new-project-form" class="card hidden">
+      <h3>Nuovo progetto lasciato a metà</h3>
+      <label>Nome del progetto
+        <input type="text" id="np-name" placeholder="Es. Sito web personale" autocomplete="off">
+      </label>
+      <label>Dove eri arrivato
+        <textarea id="np-where" rows="3" placeholder="Es. Avevo finito la homepage, manca il form contatti"></textarea>
+      </label>
+      <div class="row">
+        <button type="button" class="btn primary" id="np-save">Crea</button>
+        <button type="button" class="btn" id="np-cancel">Annulla</button>
+      </div>
+    </form>
+
+    <div id="projects-list" class="grid"></div>
+  </section>
+
+  <section id="view-plan" class="view">
+    <h2>Piano del giorno</h2>
+    <p class="muted small">Al massimo 3 passi al giorno. Piccoli e concreti.</p>
+    <div id="plan-box"></div>
+  </section>
+
+  <section id="view-session" class="view">
+    <h2>Sessione di 15 minuti</h2>
+    <div id="session-box"></div>
+  </section>
+
+  <section id="view-report" class="view">
+    <h2>Progresso e resoconto</h2>
+    <div id="report-box"></div>
+  </section>
+</main>
+
+<!-- Project modal -->
+<div id="project-modal" class="modal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2 id="pm-title">Progetto</h2>
+      <button class="btn" id="pm-close">Chiudi</button>
+    </div>
+
+    <label>Dove eri arrivato
+      <textarea id="pm-where" rows="2"></textarea>
+    </label>
+
+    <label>Sfogo (scrivi tutto quello che hai in testa)
+      <textarea id="pm-sfogo" rows="6" placeholder="Idee, dubbi, cose da fare, blocchi... tutto qui."></textarea>
+    </label>
+
+    <div class="progress-row">
+      <div class="progress-bar"><div class="progress-fill" id="pm-progress-fill" style="width:0%"></div></div>
+      <span class="small" id="pm-progress-text">0 di 0 passi (0%)</span>
+    </div>
+
+    <div id="next-step-box" class="card"></div>
+
+    <h3>Passi piccoli</h3>
+    <form class="card add-step" id="add-step-form">
+      <input type="text" id="new-step-text" placeholder="Nuovo passo (piccolo e concreto)" autocomplete="off">
+      <select id="new-step-size">
+        <option value="piccolo">piccolo</option>
+        <option value="medio">medio</option>
+        <option value="grande">grande</option>
+      </select>
+      <label class="small">Questo passo sblocca (opzionale):
+        <select id="new-step-unlocks" multiple size="3"></select>
+      </label>
+      <label class="small">Dipende da (opzionale):
+        <select id="new-step-depends" multiple size="3"></select>
+      </label>
+      <button type="button" class="btn primary" id="btn-add-step">Aggiungi passo</button>
+    </form>
+
+    <ul id="steps-list" class="steps"></ul>
+  </div>
+</div>
+
+<script src="storage.js"></script>
+<script src="projects.js"></script>
+<script src="timer.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
